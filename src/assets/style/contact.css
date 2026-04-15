@@ -60,7 +60,7 @@
   min-height: 100vh;
   background: var(--bg-color);
   color: var(--text-color);
-  font-family: "Poppins", serif;
+  font-family: "Share Tech", sans-serif;
   position: relative;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -262,7 +262,7 @@
   border-radius: 0.5rem;
   font-size: 0.95rem;
   color: var(--text-color);
-  font-family: "Poppins", serif;
+  font-family: "Share Tech", sans-serif;
   transition: all 0.3s ease;
 }
 

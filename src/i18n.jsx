@@ -264,6 +264,8 @@ const resources = {
     "personalPortfolioDesc": "Portfolio moderne et responsive présentant mes compétences et réalisations. Design épuré avec animations fluides, sections interactives, mode sombre/clair et optimisation des performances pour une expérience utilisateur optimale.",
     "serenjiTitle": "Serenji",
     "serenjiDesc": "Plateforme d'accès et gestion de médicaments en cours de développement avec React et Node.js. Système de tâches avancé, tableau de bord analytique, notifications en temps réel et chat intégré pour une gestion optimale des produits.",
+    "empruntCapitalTitle": "Emprunt Capital",
+    "empruntCapitalDesc": "Site de prêt en ligne sécurisé permettant aux utilisateurs de simuler et de soumettre des demandes de financement. Gestion de taux personnalisés, espace client responsive et suivi des dossiers en temps réel.",
     
     // Project types
     "webApp": "Web App",
@@ -579,6 +581,8 @@ const resources = {
     "personalPortfolioDesc": "Modern and responsive portfolio presenting my skills and achievements. Clean design with smooth animations, interactive sections, dark/light mode and performance optimization for optimal user experience.",
     "serenjiTitle": "Serenji",
     "serenjiDesc": "Drug access and management platform under development with React and Node.js. Advanced task system, analytical dashboard, real-time notifications and integrated chat for optimal product management.",
+    "empruntCapitalTitle": "Emprunt Capital",
+    "empruntCapitalDesc": "Secure online loan platform that lets users simulate and submit financing requests. Personalized rates, responsive customer area and real-time application tracking.",
     
     // Project types
     "webApp": "Web App",

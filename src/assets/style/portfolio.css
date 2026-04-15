@@ -60,7 +60,7 @@
   min-height: 100vh;
   background: var(--bg-color);
   color: var(--text-color);
-  font-family: "Poppins", serif;
+  font-family: "Share Tech", sans-serif;
   position: relative;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -286,7 +286,24 @@
     border-radius: 8px;
     font-weight: 500;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .live-link::before,
+  .github-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+    z-index: -1;
   }
 
   .live-link {
@@ -295,11 +312,14 @@
   }
 
   .live-link:hover {
-    background: transparent;
-    border: 1px solid var(--main-color);
-    color: var(--main-color);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    color: #000000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .live-link:hover::before {
+    width: 350px;
+    height: 350px;
+    background: white;
   }
 
   .github-link {
@@ -309,9 +329,15 @@
   }
 
   .github-link:hover {
-    border-color: var(--main-color);
-    color: var(--main-color);
-    transform: translateY(-3px);
+    border-color: var(--border-color);
+    color: var(--text-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .github-link:hover::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(0, 123, 255, 0.1);
   }
 
   .link-icon {
@@ -624,9 +650,25 @@
     font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     border: 2px solid transparent;
     text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+    z-index: -1;
   }
 
   .cta-btn.primary {
@@ -636,10 +678,14 @@
 
   .cta-btn.primary:hover {
     background: transparent;
-    border-color: #8B5CF6;
-    color: #8B5CF6;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+    color: #000000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .cta-btn.primary:hover::before {
+    width: 400px;
+    height: 400px;
+    background: #ffffff;
   }
 
   .cta-btn.secondary {
@@ -649,9 +695,14 @@
   }
 
   .cta-btn.secondary:hover {
-    border-color: var(--main-color);
-    color: var(--main-color);
-    transform: translateY(-3px);
+    color: var(--text-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .cta-btn.secondary:hover::before {
+    width: 400px;
+    height: 400px;
+    background: rgba(59, 130, 246, 0.12);
   }
 
   /* Animation de transition globale */

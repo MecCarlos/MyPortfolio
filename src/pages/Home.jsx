@@ -32,6 +32,51 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  // Effet de remplissage au hover des boutons
+  useEffect(() => {
+    const buttons = document.querySelectorAll('.btn');
+
+    buttons.forEach(button => {
+      button.addEventListener('mouseenter', handleMouseEnter);
+      button.addEventListener('mousemove', handleMouseMove);
+      button.addEventListener('mouseleave', handleMouseLeave);
+    });
+
+    function handleMouseEnter(e) {
+      const button = e.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      button.style.setProperty('--x', x + 'px');
+      button.style.setProperty('--y', y + 'px');
+      button.classList.add('btn-hover-fill');
+    }
+
+    function handleMouseMove(e) {
+      const button = e.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      button.style.setProperty('--x', x + 'px');
+      button.style.setProperty('--y', y + 'px');
+    }
+
+    function handleMouseLeave(e) {
+      const button = e.currentTarget;
+      button.classList.remove('btn-hover-fill');
+    }
+
+    return () => {
+      buttons.forEach(button => {
+        button.removeEventListener('mouseenter', handleMouseEnter);
+        button.removeEventListener('mousemove', handleMouseMove);
+        button.removeEventListener('mouseleave', handleMouseLeave);
+      });
+    };
+  }, []);
+
   return (
     <div className="page home">
       <div className="box texte">

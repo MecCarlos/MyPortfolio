@@ -1,4 +1,6 @@
 /* Variables pour les thèmes */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech&display=swap');
+
 :root {
     --about-bg-light: #f8f9fa;
     --about-bg-dark: #000000;
@@ -20,7 +22,7 @@
 .page.about {
     width: 100%;
     height: 100vh;
-    font-family: "Poppins", serif;
+    font-family: "Share Tech", sans-serif;
     position: relative;
     overflow: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;

@@ -65,7 +65,7 @@
     align-items: center;
     padding-left: 10%;
     position: relative;
-    font-family: "Poppins", serif;
+    font-family: "Share Tech", sans-serif;
     overflow: hidden;
     transition: background-image 0.5s ease;
 }
@@ -145,12 +145,32 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     display: inline-block;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    width: 0;
+    height: 0;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    z-index: -1;
+}
+
+.btn.btn-hover-fill::before {
+    width: 300px;
+    height: 300px;
 }
 
 .btn:hover {
-    background: var(--btn-hover-bg);
-    color: var(--btn-hover-color);
-    transform: translateY(-2px);
+    color: #000000 !important;
 }
 
 /* Liens sociaux en bas */
@@ -166,7 +186,7 @@
 }
 
 .social-link {
-    color: var(--text-color);
+    color: #ffffff; /* Icône blanche */
     text-decoration: none;
     font-size: 1.5rem;
     transition: all 0.3s ease;
@@ -176,26 +196,42 @@
     justify-content: center;
     width: 40px;
     height: 40px;
+    border-radius: 50%;
+    background: #000000; /* Fond noir */
+    border: 1px solid #333333;
 }
 
 .social-link:hover {
-    color: var(--social-hover-color);
-    transform: translateY(-2px);
+    color: #ffffff; /* Icône blanche */
+    background: #222222; /* Noir légèrement plus clair au hover */
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
 }
 
-.social-link::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: var(--text-color);
-    transition: width 0.3s ease;
+/* Style différent en mode dark */
+[data-theme="dark"] .social-link {
+    background: #ffffff; /* Fond blanc en dark mode */
+    border: 1px solid #cccccc;
+    color: #000000; /* Icônes noires en dark mode */
 }
 
-.social-link:hover::after {
-    width: 100%;
+[data-theme="dark"] .social-link:hover {
+    background: #f0f0f0; /* Blanc légèrement plus foncé au hover */
+    color: #000000; /* Icônes noires */
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Make all icons white on home page only (except social links) */
+.page.home svg:not(.social-link svg) {
+    color: white !important;
+}
+
+/* Force white color for name, title and buttons on home page (normal state only) */
+.page.home .name-line1,
+.page.home .name-line2,
+.page.home .title,
+.page.home .btn:not(:hover) {
+    color: white !important;
 }
 
 /* Animations */

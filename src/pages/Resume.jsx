@@ -66,7 +66,19 @@ export default function Resume() {
             <div className="resume-list">
               <div className="resume-item">
                 <div className="resume-header">
-                  <span className="year">{t("oct2025Mar2026")}</span>
+                  <span className="year">Janvier - Mars 2026</span>
+                  <h3>Stage en Développement Web</h3>
+                </div>
+                <div className="company">
+                  <span className="dot"></span>
+                  <span>HK Company</span>
+                </div>
+                <p className="resume-desc">Stage professionnel en développement web full-stack avec Next.js et Supabase, travaillant sur des applications web modernes et des bases de données.</p>
+              </div>
+
+              <div className="resume-item">
+                <div className="resume-header">
+                  <span className="year">{t("octobre - Mars 2025")}</span>
                   <h3>{t("frontendIntern")}</h3>
                 </div>
                 <div className="company">
