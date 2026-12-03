@@ -333,7 +333,7 @@ export default function Resume() {
               <div className="info-row">
                 <div className="info-item">
                   <p>
-                    {t("Age")}<span>{t("23Years")}</span>
+                    {t("Age")}<span>{t("24Years")}</span>
                   </p>
                 </div>
 
