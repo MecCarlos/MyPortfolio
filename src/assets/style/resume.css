@@ -43,15 +43,22 @@
 /* CONTENEUR PRINCIPAL DE LA PAGE              */
 /* =========================================== */
 .page.resume {
-  padding-top: 6rem; /* Espace pour la navbar fixe */
+  /* ✅ On garde un padding-top pour la navbar, mais pas trop */
+  padding-top: 5rem; 
+  /* ✅ On retire le padding-bottom excessif */
+  padding-bottom: 2rem;
   width: 100%;
-  min-height: 100vh; /* Prend toute la hauteur de l'écran */
+  min-height: 100vh;
   background: var(--bg-color);
   color: var(--text-color);
   font-family: "Share Tech", sans-serif;
   position: relative;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+  
+  /* ✅ Flexbox pour centrer verticalement */
+  display: flex;
+  flex-direction: column;
 }
 
 /* Dégradé adapté au thème */
@@ -85,23 +92,30 @@
 }
 
 /* =========================================== */
-/* GRILLE PRINCIPALE — ALIGNÉE SUR LA NAVBAR   */
+/* GRILLE PRINCIPALE — CENTRÉE VERTICALEMENT   */
 /* =========================================== */
 .resume-container {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 4rem;
-  align-items: flex-start;
+  gap: 5rem;
   
-  /* Alignement identique à la navbar (max-width + centrage + padding) */
+  /* ✅ Alignement des éléments */
+  align-items: flex-start; 
+  
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
+  
+  /* ✅ On retire les paddings excessifs, on garde juste ce qu'il faut */
   padding: 2rem;
   
   position: relative;
   z-index: 2;
   box-sizing: border-box;
+  
+  /* ✅ Pousse la grille à prendre l'espace disponible pour centrer */
+  flex-grow: 1; 
+  align-content: center; /* Centre le contenu verticalement dans la grille */
 }
 
 /* Sidebar gauche */
@@ -177,8 +191,7 @@
 .resume-content {
   height: auto;
   overflow-y: visible;
-  /* ✅ IMPORTANT : Empêche la navbar de cacher le titre lors du scroll sur mobile */
-  scroll-margin-top: 6rem; 
+  scroll-margin-top: 6rem;
 }
 
 .resume-detail {
@@ -381,7 +394,7 @@
 .resume-detail.skills .skill-item:nth-child(4) .skill-icon svg { color: #777BB4; } /* PHP */
 .resume-detail.skills .skill-item:nth-child(5) .skill-icon svg { color: #61DAFB; } /* React */
 .resume-detail.skills .skill-item:nth-child(6) .skill-icon svg { color: #4479A1; } /* MySQL */
-.resume-detail.skills .skill-item:nth-child(7) .skill-icon svg { color: #7952B3; } /* Bootstrap (remplacé par Figma mais on garde la couleur) */
+.resume-detail.skills .skill-item:nth-child(7) .skill-icon svg { color: #7952B3; } /* Figma */
 .resume-detail.skills .skill-item:nth-child(8) .skill-icon svg { color: #38B2AC; } /* Tailwind */
 .resume-detail.skills .skill-item:nth-child(9) .skill-icon svg { color: #888888; } /* Maintenance */
 .resume-detail.skills .skill-item:nth-child(10) .skill-icon svg { color: #0066CC; } /* Satellite */
@@ -462,6 +475,7 @@
     grid-template-columns: 1fr;
     gap: 3rem;
     padding: 2rem 1.5rem;
+    align-content: flex-start; /* Sur mobile, on aligne en haut */
   }
   
   .resume-sidebar {
@@ -477,17 +491,19 @@
   }
 
   .resume-content {
-    scroll-margin-top: 5rem; /* Ajusté pour la navbar mobile */
+    scroll-margin-top: 5rem;
   }
 }
 
 @media (max-width: 768px) {
   .page.resume {
-    padding-top: 5.5rem; 
+    padding-top: 6rem; /* Ajusté pour la navbar mobile */
+    padding-bottom: 2rem;
   }
   
   .resume-container {
     padding: 1.5rem 1rem;
+    gap: 2rem;
   }
   
   .sidebar-title {
@@ -537,7 +553,7 @@
 
 @media (max-width: 576px) {
   .page.resume {
-    padding-top: 5rem;
+    padding-top: 5.5rem;
   }
 
   .resume-container {
@@ -581,6 +597,3 @@
     font-size: 0.95rem;
   }
 }
-
-
-
