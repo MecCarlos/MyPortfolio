@@ -13,6 +13,7 @@ import { GiCube } from "react-icons/gi";
 import { FaLaptopMedical } from "react-icons/fa";
 import { GiMoneyStack } from "react-icons/gi";
 import { MdOutlineLocalGroceryStore } from "react-icons/md";
+import { FaCar } from "react-icons/fa";
 
 export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(0);
@@ -45,6 +46,29 @@ export default function Portfolio() {
     {
       id: 1,
       number: "01",
+      title: t("gocarCreditTitle"),
+      description: t("gocarCreditDesc"),
+      technologies: [
+        "ReactJS",
+        "Node.js",
+        "Express",
+        "Tailwind CSS",
+        "Stripe API",
+      ],
+      liveUrl: "https://www.gocar-credit.com/",
+      githubUrl: "#",
+      images: [
+        "/images/gocar1.png",
+        "/images/gocar2.png",
+        "/images/gocar3.png",
+      ],
+      type: "web",
+      typeIcon: <FaCar />,
+      typeName: t("ecommerce"),
+    },
+    {
+      id: 2,
+      number: "02",
       title: t("beiBankTitle"),
       description: t("beiBankDesc"),
       technologies: [
@@ -58,8 +82,8 @@ export default function Portfolio() {
       liveUrl: "https://bei-bank.vercel.app",
       githubUrl: "https://github.com/MecCarlos/BEIBank",
       images: [
-        "/images/bei2.png",
         "/images/bei1.png",
+        "/images/bei2.png",
         "/images/bei3.png",
       ],
       type: "web",
@@ -67,8 +91,8 @@ export default function Portfolio() {
       typeName: t("webApp"),
     },
     {
-      id: 2,
-      number: "02",
+      id: 3,
+      number: "03",
       title: t("olatechStoreTitle"),
       description: t("olatechStoreDesc"),
       technologies: [
@@ -78,22 +102,22 @@ export default function Portfolio() {
         "Material-UI",
         "CSS3",
       ],
-      liveUrl: "https://olatech-store.vercel.app/",
-      githubUrl: "https://github.com/MecCarlos/GSE-front",
+      liveUrl: "https://qstore-ten.vercel.app/",
+      githubUrl: "#",
       images: [
-        "/images/ola2.png",
-        "/images/ola1.png",
-        "/images/ola3.png",
+        "/images/qstore1.png",
+        "/images/qstore2.png",
+        "/images/qstore3.png",
       ],
       type: "web",
       typeIcon: <MdOutlineLocalGroceryStore />,
       typeName: t("ecommerce"),
     },
     {
-      id: 3,
-      number: "03",
-      title: t("empruntCapitalTitle"),
-      description: t("empruntCapitalDesc"),
+      id: 4,
+      number: "04",
+      title: t("finovaFinanceTitle"),
+      description: t("finovaFinanceDesc"),
       technologies: [
         "ReactJS",
         "Node.js",
@@ -101,20 +125,20 @@ export default function Portfolio() {
         "Tailwind CSS",
         "JWT",
       ],
-      liveUrl: "https://lorenas-one.vercel.app/",
-      githubUrl: "https://github.com/MecCarlos/empruntis",
+      liveUrl: "https://vercel.com/meccarlos-projects/finova-finance",
+      githubUrl: "#",
       images: [
-        "/images/capital2.png",
-        "/images/capital1.png",
-        "/images/capital3.png",
+        "/images/fin1.png",
+        "/images/fin2.png",
+        "/images/fin3.png",
       ],
       type: "web",
       typeIcon: <GiMoneyStack />,
       typeName: t("webApp"),
     },
     {
-      id: 4,
-      number: "04",
+      id: 5,
+      number: "05",
       title: t("portfolio3DTitle"),
       description: t("portfolio3DDesc"),
       technologies: [
@@ -133,29 +157,6 @@ export default function Portfolio() {
       type: "web",
       typeIcon: <GiCube />,
       typeName: t("webApp3D"),
-    },
-    {
-      id: 5,
-      number: "05",
-      title: t("personalPortfolioTitle"),
-      description: t("personalPortfolioDesc"),
-      technologies: [
-        "ReactJS",
-        "CSS3",
-        "React Router",
-        "EmailJS",
-        "Framer Motion",
-      ],
-      liveUrl: "qc-portfolio.vercel.app",
-      githubUrl: "https://github.com/MecCarlos/MyPortfolio",
-      images: [
-        "/images/set_lg.jpg",
-        "/images/set_lg.jpg",
-        "/images/set_lg.jpg",
-      ],
-      type: "design",
-      typeIcon: <MdDesignServices />,
-      typeName: t("portfolioType"),
     },
     {
       id: 6,

@@ -249,30 +249,29 @@ const resources = {
       discussMyProject: "Discuter de mon projet",
       viewMyPortfolio: "Voir mon portfolio",
 
-       // Portfolio Page
-    "Projects": "Projets",
-    "portfolioIntro": "Découvrez une sélection de mes projets les plus significatifs. Chaque réalisation représente un défi technique et créatif relevé avec passion et expertise.",
-    
-    // Project titles and descriptions
-    "beiBankTitle": "BEI Bank",
-    "beiBankDesc": "Application bancaire en ligne sécurisée avec système de gestion de comptes, virements, prêts et épargne. Interface responsive, authentification à deux facteurs et tableau de bord financier personnalisé pour les clients.",
-    "olatechStoreTitle": "Olatech Store",
-    "olatechStoreDesc": "Site e-commerce moderne spécialisé en produits technologiques. Catalogue dynamique, panier intelligent, système de paiement sécurisé, gestion des stocks et espace client avec historique des commandes.",
-    "portfolio3DTitle": "Portfolio 3D Immersif",
-    "portfolio3DDesc": "Portfolio interactif en 3D utilisant Three.js et React Three Fiber. Expérience immersive avec animations 3D fluides, navigation spatiale et éléments interactifs. Interface moderne qui repousse les limites du web traditionnel.",
-    "personalPortfolioTitle": "Portfolio Personnel",
-    "personalPortfolioDesc": "Portfolio moderne et responsive présentant mes compétences et réalisations. Design épuré avec animations fluides, sections interactives, mode sombre/clair et optimisation des performances pour une expérience utilisateur optimale.",
-    "serenjiTitle": "Serenji",
-    "serenjiDesc": "Plateforme d'accès et gestion de médicaments en cours de développement avec React et Node.js. Système de tâches avancé, tableau de bord analytique, notifications en temps réel et chat intégré pour une gestion optimale des produits.",
-    "empruntCapitalTitle": "Emprunt Capital",
-    "empruntCapitalDesc": "Site de prêt en ligne sécurisé permettant aux utilisateurs de simuler et de soumettre des demandes de financement. Gestion de taux personnalisés, espace client responsive et suivi des dossiers en temps réel.",
-    
+// Portfolio Page
+"Projects": "Projets",
+"portfolioIntro": "Découvrez une sélection de mes projets les plus significatifs. Chaque réalisation représente un défi technique et créatif relevé avec passion et expertise.",
+
+// Project titles and descriptions
+"gocarCreditTitle": "GoCar Credit",
+"gocarCreditDesc": "Site e-commerce de vente de voitures en ligne. Catalogue de véhicules, simulation de financement, demande de crédit en ligne et espace client pour suivre les dossiers d'achat.",
+"beiBankTitle": "BEI Bank",
+"beiBankDesc": "Application bancaire en ligne sécurisée avec système de gestion de comptes, virements, prêts et épargne. Interface responsive, authentification à deux facteurs et tableau de bord financier personnalisé pour les clients.",
+"olatechStoreTitle": "Olatech Store",
+"olatechStoreDesc": "Site e-commerce moderne spécialisé en produits technologiques. Catalogue dynamique, panier intelligent, système de paiement sécurisé, gestion des stocks et espace client avec historique des commandes.",
+"portfolio3DTitle": "Portfolio 3D Immersif",
+"portfolio3DDesc": "Portfolio interactif en 3D utilisant Three.js et React Three Fiber. Expérience immersive avec animations 3D fluides, navigation spatiale et éléments interactifs. Interface moderne qui repousse les limites du web traditionnel.",
+"finovaFinanceTitle": "Finova Finance",
+"finovaFinanceDesc": "Plateforme de finance en ligne sécurisée permettant aux utilisateurs de simuler et de soumettre des demandes de financement. Gestion de taux personnalisés, espace client responsive et suivi des dossiers en temps réel.",
+"serenjiTitle": "Serenji",
+"serenjiDesc": "Plateforme d'accès et gestion de médicaments en cours de développement avec React et Node.js. Système de tâches avancé, tableau de bord analytique, notifications en temps réel et chat intégré pour une gestion optimale des produits.",
     // Project types
     "webApp": "Web App",
     "ecommerce": "E-commerce",
     "webApp3D": "Web App 3D",
     "portfolioType": "Portfolio",
-    "saas": "SaaS",
+    "saas": "SaaS", 
     
     // Navigation and interface
     "previousProject": "Projet précédent",
@@ -567,23 +566,23 @@ const resources = {
       viewMyPortfolio: "View my portfolio",
 
        // Portfolio Page
-    "Projects": "Projects",
-    "portfolioIntro": "Discover a selection of my most significant projects. Each achievement represents a technical and creative challenge taken on with passion and expertise.",
-    
-    // Project titles and descriptions
-    "beiBankTitle": "BEI Bank",
-    "beiBankDesc": "Secure online banking application with account management system, transfers, loans and savings. Responsive interface, two-factor authentication and personalized financial dashboard for customers.",
-    "olatechStoreTitle": "Olatech Store",
-    "olatechStoreDesc": "Modern e-commerce site specialized in technology products. Dynamic catalog, smart cart, secure payment system, stock management and customer area with order history.",
-    "portfolio3DTitle": "Immersive 3D Portfolio",
-    "portfolio3DDesc": "Interactive 3D portfolio using Three.js and React Three Fiber. Immersive experience with smooth 3D animations, spatial navigation and interactive elements. Modern interface that pushes the boundaries of traditional web.",
-    "personalPortfolioTitle": "Personal Portfolio",
-    "personalPortfolioDesc": "Modern and responsive portfolio presenting my skills and achievements. Clean design with smooth animations, interactive sections, dark/light mode and performance optimization for optimal user experience.",
-    "serenjiTitle": "Serenji",
-    "serenjiDesc": "Drug access and management platform under development with React and Node.js. Advanced task system, analytical dashboard, real-time notifications and integrated chat for optimal product management.",
-    "empruntCapitalTitle": "Emprunt Capital",
-    "empruntCapitalDesc": "Secure online loan platform that lets users simulate and submit financing requests. Personalized rates, responsive customer area and real-time application tracking.",
-    
+   // Portfolio Page
+"Projects": "Projects",
+"portfolioIntro": "Discover a selection of my most significant projects. Each achievement represents a technical and creative challenge taken on with passion and expertise.",
+
+// Project titles and descriptions
+"gocarCreditTitle": "GoCar Credit",
+"gocarCreditDesc": "Online car sales e-commerce site. Vehicle catalog, financing simulation, online credit application and customer area to track purchase files.",
+"beiBankTitle": "BEI Bank",
+"beiBankDesc": "Secure online banking application with account management system, transfers, loans and savings. Responsive interface, two-factor authentication and personalized financial dashboard for customers.",
+"olatechStoreTitle": "Olatech Store",
+"olatechStoreDesc": "Modern e-commerce site specialized in technology products. Dynamic catalog, smart cart, secure payment system, stock management and customer area with order history.",
+"portfolio3DTitle": "Immersive 3D Portfolio",
+"portfolio3DDesc": "Interactive 3D portfolio using Three.js and React Three Fiber. Immersive experience with smooth 3D animations, spatial navigation and interactive elements. Modern interface that pushes the boundaries of traditional web.",
+"finovaFinanceTitle": "Finova Finance",
+"finovaFinanceDesc": "Secure online finance platform that lets users simulate and submit financing requests. Personalized rates, responsive customer area and real-time application tracking.",
+"serenjiTitle": "Serenji",
+"serenjiDesc": "Drug access and management platform under development with React and Node.js. Advanced task system, analytical dashboard, real-time notifications and integrated chat for optimal product management.",
     // Project types
     "webApp": "Web App",
     "ecommerce": "E-commerce",
