@@ -39,15 +39,18 @@
   --border-color: var(--border-color-dark);
 }
 
+/* =========================================== */
+/* CONTENEUR PRINCIPAL DE LA PAGE              */
+/* =========================================== */
 .page.resume {
-  padding-top: 4rem;
+  padding-top: 6rem; /* Espace pour la navbar fixe */
   width: 100%;
-  min-height: 80vh; /* Réduit de 100vh à 80vh pour éviter l'espace vide */
+  min-height: 100vh; /* Prend toute la hauteur de l'écran */
   background: var(--bg-color);
   color: var(--text-color);
   font-family: "Share Tech", sans-serif;
   position: relative;
-  overflow: auto;
+  overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -57,7 +60,7 @@
   top: 0;
   left: 0;
   width: 50%;
-  height: 100%; /* Gardé à 100% mais maintenant relatif au contenu */
+  height: 100%;
   z-index: 1;
   pointer-events: none;
   transition: background 0.3s ease;
@@ -81,15 +84,24 @@
     rgba(0, 0, 0, 0) 100%);
 }
 
+/* =========================================== */
+/* GRILLE PRINCIPALE — ALIGNÉE SUR LA NAVBAR   */
+/* =========================================== */
 .resume-container {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 5rem;
-  align-items: flex-start; /* Changé de start à flex-start pour un meilleur alignement */
-  min-height: auto;
+  gap: 4rem;
+  align-items: flex-start;
+  
+  /* Alignement identique à la navbar (max-width + centrage + padding) */
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 2rem;
+  
   position: relative;
   z-index: 2;
-  padding: 2rem 5%;
+  box-sizing: border-box;
 }
 
 /* Sidebar gauche */
@@ -163,9 +175,10 @@
 
 /* Contenu principal */
 .resume-content {
-  height: auto; /* Changé de 100% à auto pour s'adapter au contenu */
-  overflow-y: visible; /* Changé de auto à visible */
-  max-height: none; /* Retiré la hauteur maximale fixe */
+  height: auto;
+  overflow-y: visible;
+  /* ✅ IMPORTANT : Empêche la navbar de cacher le titre lors du scroll sur mobile */
+  scroll-margin-top: 6rem; 
 }
 
 .resume-detail {
@@ -229,25 +242,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
-  /* Retiré max-height et overflow-y pour supprimer le scroll */
-}
-
-.resume-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.resume-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.resume-list::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 10px;
-  transition: background 0.3s ease;
-}
-
-.resume-list:hover::-webkit-scrollbar-thumb {
-  background: var(--main-color);
 }
 
 .resume-item {
@@ -315,8 +309,6 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  max-height: none;
-  overflow: visible;
 }
 
 .resume-detail.skills .skill-item {
@@ -383,77 +375,20 @@
 }
 
 /* Couleurs spécifiques pour chaque technologie */
-.resume-detail.skills .skill-item:nth-child(1) .skill-icon svg {
-  color: #E34F26; /* HTML5 */
-}
-
-.resume-detail.skills .skill-item:nth-child(2) .skill-icon svg {
-  color: #1572B6; /* CSS3 */
-}
-
-.resume-detail.skills .skill-item:nth-child(3) .skill-icon svg {
-  color: #F7DF1E; /* JavaScript */
-}
-
-.resume-detail.skills .skill-item:nth-child(4) .skill-icon svg {
-  color: #777BB4; /* PHP */
-}
-
-.resume-detail.skills .skill-item:nth-child(5) .skill-icon svg {
-  color: #61DAFB; /* React */
-}
-
-.resume-detail.skills .skill-item:nth-child(6) .skill-icon svg {
-  color: #4479A1; /* MySQL */
-}
-
-.resume-detail.skills .skill-item:nth-child(7) .skill-icon svg {
-  color: #7952B3; /* Bootstrap */
-}
-
-.resume-detail.skills .skill-item:nth-child(8) .skill-icon svg {
-  color: #38B2AC; /* Tailwind */
-}
-
-.resume-detail.skills .skill-item:nth-child(9) .skill-icon svg {
-  color: #888888; /* Gris pour Maintenance */
-}
-
-.resume-detail.skills .skill-item:nth-child(10) .skill-icon svg {
-  color: #0066CC; /* Bleu satellite */
-}
-
-.resume-detail.skills .skill-item:nth-child(11) .skill-icon svg {
-  color: #CC0000; /* Rouge pour Sécurité */
-}
-
-.resume-detail.skills .skill-item:nth-child(12) .skill-icon svg {
-  color: #FF9900; /* Orange pour Solaire */
-}
+.resume-detail.skills .skill-item:nth-child(1) .skill-icon svg { color: #E34F26; } /* HTML5 */
+.resume-detail.skills .skill-item:nth-child(2) .skill-icon svg { color: #1572B6; } /* CSS3 */
+.resume-detail.skills .skill-item:nth-child(3) .skill-icon svg { color: #F7DF1E; } /* JavaScript */
+.resume-detail.skills .skill-item:nth-child(4) .skill-icon svg { color: #777BB4; } /* PHP */
+.resume-detail.skills .skill-item:nth-child(5) .skill-icon svg { color: #61DAFB; } /* React */
+.resume-detail.skills .skill-item:nth-child(6) .skill-icon svg { color: #4479A1; } /* MySQL */
+.resume-detail.skills .skill-item:nth-child(7) .skill-icon svg { color: #7952B3; } /* Bootstrap (remplacé par Figma mais on garde la couleur) */
+.resume-detail.skills .skill-item:nth-child(8) .skill-icon svg { color: #38B2AC; } /* Tailwind */
+.resume-detail.skills .skill-item:nth-child(9) .skill-icon svg { color: #888888; } /* Maintenance */
+.resume-detail.skills .skill-item:nth-child(10) .skill-icon svg { color: #0066CC; } /* Satellite */
+.resume-detail.skills .skill-item:nth-child(11) .skill-icon svg { color: #CC0000; } /* Sécurité */
+.resume-detail.skills .skill-item:nth-child(12) .skill-icon svg { color: #FF9900; } /* Solaire */
 
 /* Section À propos */
-.about-info-list {
-  /* Retiré max-height et overflow-y pour supprimer le scroll */
-}
-
-.about-info-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.about-info-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.about-info-list::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 10px;
-  transition: background 0.3s ease;
-}
-
-.about-info-list:hover::-webkit-scrollbar-thumb {
-  background: var(--main-color);
-}
-
 .info-row {
   display: flex;
   gap: 1.5rem;
@@ -492,11 +427,14 @@
               border-color 0.3s ease;
 }
 
-/* Responsive */
+/* =========================================== */
+/* RESPONSIVE                                  */
+/* =========================================== */
+
 @media (max-width: 1200px) {
   .resume-container {
     gap: 3rem;
-    padding: 2rem 3%;
+    padding: 2rem 1.5rem;
   }
 }
 
@@ -523,7 +461,7 @@
   .resume-container {
     grid-template-columns: 1fr;
     gap: 3rem;
-    padding: 2rem 5%;
+    padding: 2rem 1.5rem;
   }
   
   .resume-sidebar {
@@ -537,20 +475,19 @@
   .resume-detail.skills .skills-grid {
     grid-template-columns: repeat(4, 1fr);
   }
-  
+
   .resume-content {
-    max-height: none; /* Retire la hauteur max sur mobile */
-    overflow-y: visible;
+    scroll-margin-top: 5rem; /* Ajusté pour la navbar mobile */
   }
 }
 
 @media (max-width: 768px) {
   .page.resume {
-    padding-top: 5rem;
+    padding-top: 5.5rem; 
   }
   
   .resume-container {
-    padding: 1.5rem;
+    padding: 1.5rem 1rem;
   }
   
   .sidebar-title {
@@ -568,7 +505,6 @@
   
   .resume-list {
     grid-template-columns: 1fr;
-    /* Retiré max-height pour supprimer le scroll */
   }
   
   .resume-detail.skills .skills-grid {
@@ -597,26 +533,18 @@
     flex-direction: column;
     gap: 0.5rem;
   }
-  
-  .page.resume {
-    overflow: auto; /* S'assurer que le scroll est activé */
-  }
-  
-  .resume-content {
-    overflow: visible;
-  }
 }
 
 @media (max-width: 576px) {
+  .page.resume {
+    padding-top: 5rem;
+  }
+
   .resume-container {
-    padding: 1rem;
+    padding: 1rem 0.8rem;
   }
   
-  .sidebar-title {
-    font-size: 1.6rem;
-  }
-  
-  .section-title {
+  .sidebar-title, .section-title {
     font-size: 1.6rem;
   }
   
@@ -652,29 +580,7 @@
   .info-item p span {
     font-size: 0.95rem;
   }
-  
-  .resume-list {
-    max-height: none; /* Retire la limite de hauteur sur mobile */
-    overflow-y: visible;
-  }
-  
-  .about-info-list {
-    max-height: none; /* Retire la limite de hauteur sur mobile */
-    overflow-y: visible;
-  }
 }
 
-/* Pour les écrans très courts */
-@media screen and (max-height: 700px) {
-  .resume-list {
-    /* Retiré max-height pour supprimer le scroll */
-  }
-  
-  .resume-item {
-    min-height: 140px;
-  }
-  
-  .about-info-list {
-    /* Retiré max-height pour supprimer le scroll */
-  }
-}
+
+

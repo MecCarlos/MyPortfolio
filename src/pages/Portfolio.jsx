@@ -6,14 +6,13 @@ import {
   FaGithub,
   FaChevronLeft,
   FaChevronRight,
+  FaCar,
 } from "react-icons/fa";
 import { MdDesignServices, MdCode } from "react-icons/md";
 import { BiMobileAlt } from "react-icons/bi";
-import { GiCube } from "react-icons/gi";
+import { GiCube, GiMoneyStack } from "react-icons/gi";
 import { FaLaptopMedical } from "react-icons/fa";
-import { GiMoneyStack } from "react-icons/gi";
 import { MdOutlineLocalGroceryStore } from "react-icons/md";
-import { FaCar } from "react-icons/fa";
 
 export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(0);
@@ -27,7 +26,6 @@ export default function Portfolio() {
       document.documentElement.getAttribute("data-theme") || "light";
     setTheme(currentTheme);
 
-    // Observer les changements de thème
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.attributeName === "data-theme") {
@@ -48,20 +46,10 @@ export default function Portfolio() {
       number: "01",
       title: t("gocarCreditTitle"),
       description: t("gocarCreditDesc"),
-      technologies: [
-        "ReactJS",
-        "Node.js",
-        "Express",
-        "Tailwind CSS",
-        "Stripe API",
-      ],
+      technologies: ["ReactJS", "Node.js", "Express", "Tailwind CSS", "Stripe API"],
       liveUrl: "https://www.gocar-credit.com/",
       githubUrl: "#",
-      images: [
-        "/images/gocar1.png",
-        "/images/gocar2.png",
-        "/images/gocar3.png",
-      ],
+      images: ["/images/gocar1.png", "/images/gocar2.png", "/images/gocar3.png"],
       type: "web",
       typeIcon: <FaCar />,
       typeName: t("ecommerce"),
@@ -71,21 +59,10 @@ export default function Portfolio() {
       number: "02",
       title: t("beiBankTitle"),
       description: t("beiBankDesc"),
-      technologies: [
-        "ReactJS",
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "JWT",
-        "Chart.js",
-      ],
+      technologies: ["ReactJS", "TypeScript", "Node.js", "PostgreSQL", "JWT", "Chart.js"],
       liveUrl: "https://bei-bank.vercel.app",
       githubUrl: "https://github.com/MecCarlos/BEIBank",
-      images: [
-        "/images/bei1.png",
-        "/images/bei2.png",
-        "/images/bei3.png",
-      ],
+      images: ["/images/bei1.png", "/images/bei2.png", "/images/bei3.png"],
       type: "web",
       typeIcon: <GiMoneyStack />,
       typeName: t("webApp"),
@@ -95,20 +72,10 @@ export default function Portfolio() {
       number: "03",
       title: t("olatechStoreTitle"),
       description: t("olatechStoreDesc"),
-      technologies: [
-        "ReactJS",
-        "Express",
-        "Stripe API",
-        "Material-UI",
-        "CSS3",
-      ],
+      technologies: ["ReactJS", "Express", "Stripe API", "Material-UI", "CSS3"],
       liveUrl: "https://qstore-ten.vercel.app/",
       githubUrl: "#",
-      images: [
-        "/images/qstore1.png",
-        "/images/qstore2.png",
-        "/images/qstore3.png",
-      ],
+      images: ["/images/qstore1.png", "/images/qstore2.png", "/images/qstore3.png"],
       type: "web",
       typeIcon: <MdOutlineLocalGroceryStore />,
       typeName: t("ecommerce"),
@@ -118,20 +85,10 @@ export default function Portfolio() {
       number: "04",
       title: t("finovaFinanceTitle"),
       description: t("finovaFinanceDesc"),
-      technologies: [
-        "ReactJS",
-        "Node.js",
-        "Express",
-        "Tailwind CSS",
-        "JWT",
-      ],
+      technologies: ["ReactJS", "Node.js", "Express", "Tailwind CSS", "JWT"],
       liveUrl: "https://vercel.com/meccarlos-projects/finova-finance",
       githubUrl: "#",
-      images: [
-        "/images/fin1.png",
-        "/images/fin2.png",
-        "/images/fin3.png",
-      ],
+      images: ["/images/fin1.png", "/images/fin2.png", "/images/fin3.png"],
       type: "web",
       typeIcon: <GiMoneyStack />,
       typeName: t("webApp"),
@@ -141,19 +98,10 @@ export default function Portfolio() {
       number: "05",
       title: t("portfolio3DTitle"),
       description: t("portfolio3DDesc"),
-      technologies: [
-        "React",
-        "Three.js",
-        "React Three Fiber",
-        "React Three Drei",
-      ],
+      technologies: ["React", "Three.js", "React Three Fiber", "React Three Drei"],
       liveUrl: "#",
       githubUrl: "#",
-      images: [
-        "/images/space2.png",
-        "/images/space1.png",
-        "/images/space3.png",
-      ],
+      images: ["/images/space2.png", "/images/space1.png", "/images/space3.png"],
       type: "web",
       typeIcon: <GiCube />,
       typeName: t("webApp3D"),
@@ -163,19 +111,10 @@ export default function Portfolio() {
       number: "06",
       title: t("serenjiTitle"),
       description: t("serenjiDesc"),
-      technologies: [
-        "ReactJS",
-        "NodeJS",
-        "Express",
-        "Tailwind CSS",
-      ],
+      technologies: ["ReactJS", "NodeJS", "Express", "Tailwind CSS"],
       liveUrl: "#",
       githubUrl: "#",
-      images: [
-        "/images/logo_serenji.png",
-        "/images/logo_serenji.png",
-        "/images/logo_serenji.png",
-      ],
+      images: ["/images/logo_serenji.png", "/images/logo_serenji.png", "/images/logo_serenji.png"],
       type: "web",
       typeIcon: <FaLaptopMedical />,
       typeName: t("saas"),
@@ -214,6 +153,72 @@ export default function Portfolio() {
     setCurrentImageIndex(0);
   };
 
+  // Composant Carrousel réutilisable
+  const CarouselComponent = ({ project }) => (
+    <div className="portfolio-carousel">
+      <div className="carousel-header">
+        <div className="carousel-title">
+          <h4>{t("projectVisuals")}</h4>
+          <div className="project-type">{project.typeName}</div>
+        </div>
+      </div>
+
+      <div className="carousel-container">
+        <div
+          className="image-slide"
+          style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
+        >
+          {project.images.map((image, index) => (
+            <div key={index} className="image-item">
+              <img
+                src={image}
+                alt={`${project.title} - ${t("view")} ${index + 1}`}
+                loading="lazy"
+              />
+              <div className="image-overlay">
+                <div className="project-name">{project.title}</div>
+                <div className="image-counter">
+                  {index + 1}/{project.images.length}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="carousel-navigation">
+          <button
+            className="nav-arrow"
+            onClick={prevImage}
+            disabled={project.images.length <= 1}
+            aria-label={t("previousImage")}
+          >
+            <FaChevronLeft />
+          </button>
+
+          <div className="image-dots">
+            {project.images.map((_, index) => (
+              <button
+                key={index}
+                className={`dot ${currentImageIndex === index ? "active" : ""}`}
+                onClick={() => goToImage(index)}
+                aria-label={`${t("goToImage")} ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          <button
+            className="nav-arrow"
+            onClick={nextImage}
+            disabled={project.images.length <= 1}
+            aria-label={t("nextImage")}
+          >
+            <FaChevronRight />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="page portfolio">
       <div className="portfolio-gradient-overlay"></div>
@@ -225,9 +230,7 @@ export default function Portfolio() {
             {t("My")} <span className="highlight">{t("Projects")}</span>
           </h1>
           <div className="portfolio-underline"></div>
-          <p className="portfolio-intro">
-            {t("portfolioIntro")}
-          </p>
+          <p className="portfolio-intro">{t("portfolioIntro")}</p>
         </div>
 
         {/* Navigation entre projets */}
@@ -246,9 +249,7 @@ export default function Portfolio() {
             {projects.map((_, index) => (
               <button
                 key={index}
-                className={`indicator ${
-                  activeProject === index ? "active" : ""
-                }`}
+                className={`indicator ${activeProject === index ? "active" : ""}`}
                 onClick={() => goToProject(index)}
                 title={`${t("viewProject")} ${index + 1}`}
                 aria-label={`${t("project")} ${index + 1}`}
@@ -274,9 +275,7 @@ export default function Portfolio() {
             {projects.map((project, index) => (
               <div
                 key={project.id}
-                className={`portfolio-detail ${
-                  activeProject === index ? "active" : ""
-                }`}
+                className={`portfolio-detail ${activeProject === index ? "active" : ""}`}
               >
                 <div className="project-header">
                   <h2 className="project-number">{project.number}</h2>
@@ -284,6 +283,12 @@ export default function Portfolio() {
                 </div>
 
                 <h3 className="project-title">{project.title}</h3>
+
+                {/* Carrousel Mobile (affiché uniquement sur mobile) */}
+                <div className="mobile-carousel-wrapper">
+                  <CarouselComponent project={project} />
+                </div>
+
                 <p className="project-description">{project.description}</p>
 
                 <div className="technologies">
@@ -335,72 +340,9 @@ export default function Portfolio() {
             ))}
           </div>
 
-          {/* Partie droite - Carrousel d'images */}
-          <div className="portfolio-carousel">
-            <div className="carousel-header">
-              <div className="carousel-title">
-                <h4>{t("projectVisuals")}</h4>
-                <div className="project-type">{currentProject.typeName}</div>
-              </div>
-            </div>
-
-            <div className="carousel-container">
-              <div
-                className="image-slide"
-                style={{
-                  transform: `translateX(-${currentImageIndex * 100}%)`,
-                }}
-              >
-                {currentProject.images.map((image, index) => (
-                  <div key={index} className="image-item">
-                    <img
-                      src={image}
-                      alt={`${currentProject.title} - ${t("view")} ${index + 1}`}
-                      loading="lazy"
-                    />
-                    <div className="image-overlay">
-                      <div className="project-name">{currentProject.title}</div>
-                      <div className="image-counter">
-                        {index + 1}/{currentProject.images.length}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="carousel-navigation">
-                <button
-                  className="nav-arrow"
-                  onClick={prevImage}
-                  disabled={currentProject.images.length <= 1}
-                  aria-label={t("previousImage")}
-                >
-                  <FaChevronLeft />
-                </button>
-
-                <div className="image-dots">
-                  {currentProject.images.map((_, index) => (
-                    <button
-                      key={index}
-                      className={`dot ${
-                        currentImageIndex === index ? "active" : ""
-                      }`}
-                      onClick={() => goToImage(index)}
-                      aria-label={`${t("goToImage")} ${index + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  className="nav-arrow"
-                  onClick={nextImage}
-                  disabled={currentProject.images.length <= 1}
-                  aria-label={t("nextImage")}
-                >
-                  <FaChevronRight />
-                </button>
-              </div>
-            </div>
+          {/* Partie droite - Carrousel Desktop */}
+          <div className="desktop-carousel-wrapper">
+            <CarouselComponent project={currentProject} />
           </div>
         </div>
 
@@ -408,9 +350,7 @@ export default function Portfolio() {
         <div className="portfolio-cta">
           <div className="cta-content">
             <h2 className="cta-title">{t("haveAProject")}</h2>
-            <p className="cta-description">
-              {t("portfolioCTA")}
-            </p>
+            <p className="cta-description">{t("portfolioCTA")}</p>
             <div className="cta-buttons">
               <a href="#contact" className="cta-btn primary">
                 {t("discussYourProject")}

@@ -1,6 +1,5 @@
 /* Variables pour les thèmes */
 :root {
-  /* Couleurs Light Theme (par défaut) */
   --main-color: #007bff;
   --bg-color-light: #f8f9fa;
   --secondary-bg-light: #ffffff;
@@ -11,7 +10,6 @@
   --shadow-color-light: rgba(0, 0, 0, 0.1);
   --gradient-end-light: rgba(248, 249, 250, 0);
 
-  /* Couleurs Dark Theme */
   --bg-color-dark: #000000;
   --secondary-bg-dark: #111111;
   --text-color-dark: #ffffff;
@@ -21,7 +19,6 @@
   --shadow-color-dark: rgba(255, 255, 255, 0.1);
   --gradient-end-dark: rgba(0, 0, 0, 0);
 
-  /* Variables actives (seront surchargées par data-theme) */
   --bg-color: var(--bg-color-light);
   --secondary-bg: var(--secondary-bg-light);
   --text-color: var(--text-color-light);
@@ -54,6 +51,9 @@
   --gradient-end: var(--gradient-end-dark);
 }
 
+/* =========================================== */
+/* PAGE PRINCIPALE                             */
+/* =========================================== */
 .page.portfolio {
   padding-top: 6rem;
   width: 100%;
@@ -64,947 +64,558 @@
   position: relative;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
 
+.portfolio-gradient-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 40%;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
 
-  /* Dégradé adapté au thème */
-  .portfolio-gradient-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 40%;
-    z-index: 1;
-    pointer-events: none;
-    transition: background 0.3s ease;
-  }
+[data-theme="light"] .portfolio-gradient-overlay {
+  background: linear-gradient(180deg, rgba(248, 249, 250, 1) 0%, rgba(248, 249, 250, 0.9) 30%, rgba(248, 249, 250, 0.7) 60%, var(--gradient-end-light) 100%);
+}
 
-  [data-theme="light"] .portfolio-gradient-overlay {
-    background: linear-gradient(180deg,
-        rgba(248, 249, 250, 1) 0%,
-        rgba(248, 249, 250, 0.9) 30%,
-        rgba(248, 249, 250, 0.7) 60%,
-        var(--gradient-end-light) 100%);
-  }
+[data-theme="dark"] .portfolio-gradient-overlay {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.7) 60%, var(--gradient-end-dark) 100%);
+}
 
-  [data-theme="dark"] .portfolio-gradient-overlay {
-    background: linear-gradient(180deg,
-        rgba(0, 0, 0, 1) 0%,
-        rgba(0, 0, 0, 0.9) 30%,
-        rgba(0, 0, 0, 0.7) 60%,
-        var(--gradient-end-dark) 100%);
-  }
+.portfolio-container {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 5% 5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
 
-  .portfolio-container {
-    position: relative;
-    z-index: 2;
-    padding: 3rem 5% 5rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
+.portfolio-header { text-align: center; margin-bottom: 4rem; }
 
-  /* En-tête */
-  .portfolio-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
+.portfolio-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
 
-  .portfolio-title {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-    transition: color 0.3s ease;
-  }
+.portfolio-title .highlight { color: var(--main-color); }
 
-  .portfolio-title .highlight {
-    color: var(--main-color);
-  }
+.portfolio-underline {
+  width: 100px; height: 4px;
+  background: var(--main-color);
+  border-radius: 2px;
+  margin: 0 auto 2rem;
+}
 
-  .portfolio-underline {
-    width: 100px;
-    height: 4px;
-    background: var(--main-color);
-    border-radius: 2px;
-    margin: 0 auto 2rem;
-  }
+.portfolio-intro {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin: 0 auto;
+  transition: color 0.3s ease;
+}
 
-  .portfolio-intro {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    max-width: 800px;
-    margin: 0 auto;
-    transition: color 0.3s ease;
-  }
+/* =========================================== */
+/* CONTENU PRINCIPAL                           */
+/* =========================================== */
+.portfolio-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
 
-  /* Contenu principal */
+/* Cache le carrousel mobile par défaut sur grand écran */
+.mobile-carousel-wrapper { display: none; }
+
+/* Partie gauche - Détails */
+.portfolio-details {
+  position: relative;
+  height: 580px;
+  overflow: hidden;
+}
+
+.portfolio-detail {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+.portfolio-detail.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+  animation: slideInFromLeft 0.5s ease forwards;
+}
+
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.project-number {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 0;
+  line-height: 1;
+  transition: all 0.3s ease;
+  color: var(--text-color);
+}
+
+.project-type-icon {
+  font-size: 2.5rem;
+  opacity: 0.8;
+  animation: float 3s ease-in-out infinite;
+  color: var(--main-color);
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.portfolio-detail.active .project-number { animation: glow 2s ease-in-out infinite alternate; }
+@keyframes glow { from { text-shadow: 0 0 5px rgba(0, 123, 255, 0.3); } to { text-shadow: 0 0 20px rgba(0, 123, 255, 0.6); } }
+
+.project-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.project-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  transition: color 0.3s ease;
+}
+
+.technologies { margin-bottom: 2.5rem; }
+
+.tech-title {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.tech-tag {
+  background: rgba(0, 123, 255, 0.1);
+  color: var(--main-color);
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.tech-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+  background: rgba(0, 123, 255, 0.15);
+}
+
+/* Boutons projet */
+.project-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+.live-link,
+.github-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  flex: 1;
+}
+
+.live-link::before,
+.github-link::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+  z-index: -1;
+}
+
+.live-link { background: var(--main-color); color: white; }
+.live-link:hover { color: #000000; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+.live-link:hover::before { width: 350px; height: 350px; background: white; }
+
+.github-link { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); }
+.github-link:hover { border-color: var(--border-color); color: var(--text-color); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); }
+.github-link:hover::before { width: 350px; height: 350px; background: rgba(0, 123, 255, 0.1); }
+
+.link-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+/* =========================================== */
+/* CARROUSEL                                    */
+/* =========================================== */
+.portfolio-carousel {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 580px;
+  position: relative;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px var(--shadow-color);
+  transition: all 0.3s ease;
+}
+
+.carousel-header { padding: 1.5rem 1.5rem 0; }
+
+.carousel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.carousel-title h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.project-type {
+  background: rgba(139, 92, 246, 0.2);
+  color: #8B5CF6;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.carousel-container {
+  width: 100%;
+  height: calc(100% - 60px);
+  overflow: hidden;
+  position: relative;
+  perspective: 1000px;
+}
+
+.image-slide {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-item { flex: 0 0 100%; height: 100%; position: relative; }
+
+.image-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.image-item:hover img { transform: scale(1.02) translateZ(10px); }
+
+.image-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.9) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1.5rem;
+}
+
+.project-name {
+  background: rgba(0, 123, 255, 0.8);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.image-counter {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.carousel-navigation {
+  position: absolute;
+  bottom: 1.5rem; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.nav-arrow {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: var(--main-color);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+.nav-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+.image-dots { display: flex; gap: 0.5rem; }
+
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.dot.active { background: var(--main-color); transform: scale(1.2); }
+.dot:hover:not(.active) { background: rgba(255, 255, 255, 0.5); }
+
+/* =========================================== */
+/* NAVIGATION ENTRE PROJETS                    */
+/* =========================================== */
+.project-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rem;
+  padding: 0 1rem;
+  gap: 2rem;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.project-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.project-nav:hover {
+  border-color: var(--main-color);
+  background: var(--main-color);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.project-nav svg { font-size: 1.3rem; }
+.project-nav .nav-text { display: none; }
+
+.project-indicators {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.indicator {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--border-color);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.indicator.active {
+  background: var(--main-color);
+  transform: scale(1.3);
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+.indicator:hover:not(.active) {
+  background: var(--text-secondary);
+  transform: scale(1.1);
+}
+
+/* =========================================== */
+/* SECTION CTA                                 */
+/* =========================================== */
+.portfolio-cta {
+  background: var(--secondary-bg);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  animation: fadeInUp 0.6s ease 0.3s both;
+  transition: all 0.3s ease;
+}
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.cta-content { max-width: 600px; margin: 0 auto; }
+.cta-title { font-size: 2.2rem; font-weight: 700; color: var(--text-color); margin-bottom: 1rem; transition: color 0.3s ease; }
+.cta-description { font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 2rem; transition: color 0.3s ease; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.cta-btn {
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid transparent;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+  z-index: -1;
+}
+
+.cta-btn.primary { background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%); color: white; }
+.cta-btn.primary:hover { background: transparent; color: #000000; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12); }
+.cta-btn.primary:hover::before { width: 400px; height: 400px; background: #ffffff; }
+
+.portfolio * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+@keyframes slideInFromLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+
+/* =========================================== */
+/* RESPONSIVE                                  */
+/* =========================================== */
+
+@media (max-width: 1200px) {
+  .portfolio-content { gap: 3rem; }
+  .portfolio-details, .portfolio-carousel { height: 550px; }
+}
+
+@media (max-width: 992px) {
   .portfolio-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    margin-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
   }
 
-  /* Partie gauche - Détails du projet */
   .portfolio-details {
+    height: auto;
     position: relative;
-    height: 580px;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .portfolio-detail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: all 0.5s ease;
-    pointer-events: none;
+    position: relative;
+    opacity: 1;
+    transform: none;
+    display: none;
+    height: auto;
   }
 
   .portfolio-detail.active {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: all;
-    animation: slideInFromLeft 0.5s ease forwards;
-  }
-
-  .project-header {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
+    flex-direction: column;
   }
 
-  .project-number {
-    font-size: 5rem;
-    font-weight: 700;
-    margin-bottom: 0;
-    line-height: 1;
-    transition: all 0.3s ease;
-    color: var(--text-color);
-  }
+  /* ✅ GESTION DE L'ORDRE SUR MOBILE */
+  .project-header { order: 1; }
+  .project-title { order: 2; }
+  .mobile-carousel-wrapper { order: 3; display: block; width: 100%; margin: 1.5rem 0; }
+  .project-description { order: 4; }
+  .technologies { order: 5; }
+  .project-links { order: 6; margin-bottom: 2rem; }
 
-  .project-type-icon {
-    font-size: 2.5rem;
-    opacity: 0.8;
-    animation: float 3s ease-in-out infinite;
-    color: var(--main-color);
-  }
+  /* Cache le carrousel de droite */
+  .desktop-carousel-wrapper { display: none; }
+  
+  .mobile-carousel-wrapper .portfolio-carousel { height: 350px; }
+}
 
-  @keyframes float {
+@media (max-width: 768px) {
+  .page.portfolio { padding-top: 5rem; }
+  .portfolio-container { padding: 2rem; }
+  .portfolio-title { font-size: 2.5rem; }
+  .portfolio-intro { font-size: 1rem; }
 
-    0%,
-    100% {
-      transform: translateY(0);
-    }
+  .project-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .project-type-icon { font-size: 2rem; }
+  .project-number { font-size: 4rem; }
+  .project-title { font-size: 1.8rem; }
+  .project-description { font-size: 1rem; }
 
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  .portfolio-detail.active .project-number {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  @keyframes glow {
-    from {
-      text-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
-    }
-
-    to {
-      text-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
-    }
-  }
-
-  .project-title {
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 1.5rem;
-    transition: color 0.3s ease;
-  }
-
-  .project-description {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-bottom: 2rem;
-    transition: color 0.3s ease;
-  }
-
-  .technologies {
-    margin-bottom: 2.5rem;
-  }
-
-  .tech-title {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.8rem;
-    font-weight: 500;
-    transition: color 0.3s ease;
-  }
-
-  .tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tech-tag {
-    background: rgba(0, 123, 255, 0.1);
-    color: var(--main-color);
-    padding: 0.4rem 0.9rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-  }
-
-  .tech-tag:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
-    background: rgba(0, 123, 255, 0.15);
-  }
-
+  /* ✅ BOUTONS SUR UNE SEULE LIGNE */
   .project-links {
     display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.8rem;
+    width: 100%;
   }
 
   .live-link,
   .github-link {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.8rem 1.5rem;
-    border-radius: 8px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
+    flex: 1;
+    padding: 0.8rem 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
-  .live-link::before,
-  .github-link::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.5s ease, height 0.5s ease;
-    z-index: -1;
-  }
-
-  .live-link {
-    background: var(--main-color);
-    color: white;
-  }
-
-  .live-link:hover {
-    color: #000000;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  }
-
-  .live-link:hover::before {
-    width: 350px;
-    height: 350px;
-    background: white;
-  }
-
-  .github-link {
-    background: transparent;
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-  }
-
-  .github-link:hover {
-    border-color: var(--border-color);
-    color: var(--text-color);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  }
-
-  .github-link:hover::before {
-    width: 350px;
-    height: 350px;
-    background: rgba(0, 123, 255, 0.1);
-  }
-
-  .link-icon {
-    font-size: 1.2rem;
-  }
-
-  /* Partie droite - Carrousel */
-  .portfolio-carousel {
-    background: var(--card-bg);
-    border-radius: 12px;
-    overflow: hidden;
-    height: 580px;
-    position: relative;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px var(--shadow-color);
-    transition: all 0.3s ease;
-  }
-
-  .carousel-header {
-    padding: 1.5rem 1.5rem 0;
-  }
-
-  .carousel-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    align-items: center;
-    text-align: center;
-  }
-
-  .carousel-title h4 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin: 0;
-    transition: color 0.3s ease;
-  }
-
-  .project-type {
-    background: rgba(139, 92, 246, 0.2);
-    color: #8B5CF6;
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-  }
-
-  .carousel-container {
-    width: 100%;
-    height: calc(100% - 60px);
-    overflow: hidden;
-    position: relative;
-    perspective: 1000px;
-  }
-
-  .image-slide {
-    display: flex;
-    height: 100%;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .image-item {
-    flex: 0 0 100%;
-    height: 100%;
-    position: relative;
-  }
-
-  .image-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-    transform-style: preserve-3d;
-  }
-
-  .image-item:hover img {
-    transform: scale(1.02) translateZ(10px);
-  }
-
-  .image-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.9) 100%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 1.5rem;
-  }
-
-  .project-name {
-    background: rgba(0, 123, 255, 0.8);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .image-counter {
-    background: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  /* Navigation du carrousel */
-  .carousel-navigation {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    z-index: 10;
-  }
-
-  .nav-arrow {
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .nav-arrow:hover:not(:disabled) {
-    background: var(--main-color);
-    transform: scale(1.1);
-    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
-  }
-
-  .nav-arrow:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-  }
-
-  .image-dots {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 0;
-  }
-
-  .dot.active {
-    background: var(--main-color);
-    transform: scale(1.2);
-  }
-
-  .dot:hover:not(.active) {
-    background: rgba(255, 255, 255, 0.5);
-  }
-
-  /* NOUVELLE NAVIGATION ENTRE PROJETS - BOUTONS RONDS */
-  .project-navigation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4rem;
-    padding: 0 1rem;
-    gap: 2rem;
-    flex-wrap: nowrap;
-    width: 100%;
-  }
-
-  .project-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 2px solid var(--border-color);
-    color: var(--text-color);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-    padding: 0;
-  }
-
-  .project-nav:hover {
-    border-color: var(--main-color);
-    background: var(--main-color);
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
-  }
-
-  .project-nav svg {
-    font-size: 1.3rem;
-  }
-
-  /* Cache le texte, garde seulement les icônes */
-  .project-nav .nav-text {
-    display: none;
-  }
-
-  .project-indicators {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: nowrap;
-    flex: 0 1 auto;
-    min-width: 0;
-    padding: 0 10px;
-  }
-
-  .indicator {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--border-color);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 0;
-    flex-shrink: 0;
-  }
-
-  .indicator.active {
-    background: var(--main-color);
-    transform: scale(1.3);
-    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
-  }
-
-  .indicator:hover:not(.active) {
-    background: var(--text-secondary);
-    transform: scale(1.1);
-  }
-
-  /* Section CTA */
-  .portfolio-cta {
-    background: var(--secondary-bg);
-    border-radius: 16px;
-    padding: 3rem;
-    text-align: center;
-    border: 1px solid var(--border-color);
-    animation: fadeInUp 0.6s ease 0.3s both;
-    transition: all 0.3s ease;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .cta-content {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .cta-title {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-    transition: color 0.3s ease;
-  }
-
-  .cta-description {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin-bottom: 2rem;
-    transition: color 0.3s ease;
-  }
-
-  .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .cta-btn {
-    padding: 0.8rem 2rem;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    border: 2px solid transparent;
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-  }
-
-  .cta-btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.5s ease, height 0.5s ease;
-    z-index: -1;
-  }
-
-  .cta-btn.primary {
-    background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
-    color: white;
-  }
-
-  .cta-btn.primary:hover {
-    background: transparent;
-    color: #000000;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
-  }
-
-  .cta-btn.primary:hover::before {
-    width: 400px;
-    height: 400px;
-    background: #ffffff;
-  }
-
-  .cta-btn.secondary {
-    background: transparent;
-    border-color: var(--border-color);
-    color: var(--text-color);
-  }
-
-  .cta-btn.secondary:hover {
-    color: var(--text-color);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  }
-
-  .cta-btn.secondary:hover::before {
-    width: 400px;
-    height: 400px;
-    background: rgba(59, 130, 246, 0.12);
-  }
-
-  /* Animation de transition globale */
-  .portfolio * {
-    transition: background-color 0.3s ease,
-      color 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  /* Animation pour le changement de projet */
-  @keyframes slideInFromLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  /* Responsive */
-  @media (max-width: 1200px) {
-    .portfolio-content {
-      gap: 3rem;
-    }
-
-    .portfolio-details,
-    .portfolio-carousel {
-      height: 550px;
-    }
-  }
-
-  @media (max-width: 992px) {
-    .portfolio-content {
-      grid-template-columns: 1fr;
-    }
-
-    .portfolio-details,
-    .portfolio-carousel {
-      height: 500px;
-    }
-
-    .project-navigation {
-      gap: 1.5rem;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .page.portfolio {
-      padding-top: 5rem;
-    }
-
-    .portfolio-container {
-      padding: 2rem;
-    }
-
-    .portfolio-title {
-      font-size: 2.5rem;
-    }
-
-    .portfolio-intro {
-      font-size: 1rem;
-    }
-
-    .portfolio-details {
-      height: 600px;
-    }
-
-    .portfolio-carousel {
-      height: 450px;
-    }
-
-    .project-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .project-type-icon {
-      font-size: 2rem;
-    }
-
-    .project-number {
-      font-size: 4rem;
-    }
-
-    .project-title {
-      font-size: 1.8rem;
-    }
-
-    .project-description {
-      font-size: 1rem;
-    }
-
-    .project-links {
-      flex-direction: column;
-    }
-
-    .live-link,
-    .github-link {
-      justify-content: center;
-    }
-
-    .carousel-title {
-      align-items: center;
-      text-align: center;
-      gap: 0.5rem;
-    }
-
-    .project-navigation {
-      gap: 1rem;
-      padding: 0;
-      margin-bottom: 3rem;
-    }
-
-    .project-nav {
-      width: 45px;
-      height: 45px;
-    }
-
-    .project-nav svg {
-      font-size: 1.1rem;
-    }
-
-    .project-indicators {
-      gap: 0.8rem;
-    }
-
-    .indicator {
-      width: 10px;
-      height: 10px;
-    }
-
-    .indicator.active {
-      transform: scale(1.2);
-    }
-
-    .portfolio-cta {
-      padding: 2rem;
-    }
-
-    .cta-title {
-      font-size: 1.8rem;
-    }
-
-    .cta-buttons {
-      flex-direction: column;
-    }
-
-    .cta-btn {
-      width: 100%;
-    }
-  }
-
-  @media (max-width: 576px) {
-    .portfolio-container {
-      padding: 1.5rem;
-    }
-
-    .portfolio-title {
-      font-size: 2rem;
-    }
-
-    .portfolio-details {
-      height: 650px;
-    }
-
-    .tech-tags {
-      gap: 0.3rem;
-    }
-
-    .tech-tag {
-      font-size: 0.8rem;
-      padding: 0.3rem 0.7rem;
-    }
-
-    .image-overlay {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .project-navigation {
-      gap: 0.8rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .project-nav {
-      width: 40px;
-      height: 40px;
-    }
-
-    .project-nav svg {
-      font-size: 1rem;
-    }
-
-    .project-indicators {
-      gap: 0.6rem;
-    }
-
-    .indicator {
-      width: 8px;
-      height: 8px;
-    }
-
-    .indicator.active {
-      transform: scale(1.1);
-    }
-  }
-
-  /* Pour les très petits écrans - GARANTIE DE RESTER SUR UNE LIGNE */
-  @media (max-width: 400px) {
-    .project-navigation {
-      gap: 0.5rem;
-      padding: 0 0.5rem;
-      justify-content: space-between;
-    }
-
-    .project-nav {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-    }
-
-    .project-indicators {
-      gap: 0.4rem;
-      flex-shrink: 0;
-      overflow: visible;
-    }
-
-    .indicator {
-      width: 7px;
-      height: 7px;
-      flex-shrink: 0;
-    }
-  }
-
-  /* Pour les écrans ultra-compacts */
-  @media (max-width: 350px) {
-    .project-navigation {
-      gap: 0.3rem;
-      padding: 0 0.3rem;
-    }
-
-    .project-nav {
-      width: 35px;
-      height: 35px;
-    }
-
-    .project-nav svg {
-      font-size: 0.9rem;
-    }
-
-    .project-indicators {
-      gap: 0.3rem;
-      min-width: auto;
-    }
-
-    .indicator {
-      width: 6px;
-      height: 6px;
-    }
-  }
-
-  /* Garantie absolue que tout reste sur une ligne */
-  @media (max-width: 300px) {
-    .project-navigation {
-      flex-wrap: nowrap;
-      overflow: hidden;
-      justify-content: space-between;
-    }
-
-    .project-nav {
-      width: 32px;
-      height: 32px;
-    }
-
-    .project-indicators {
-      flex-wrap: nowrap;
-      overflow: hidden;
-      padding: 0 2px;
-    }
-  }
-
-  @media (max-height: 700px) {
-
-    .portfolio-details,
-    .portfolio-carousel {
-      height: 450px;
-    }
-
-    .project-number {
-      font-size: 4rem;
-    }
-
-    .project-description {
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-  }
-
-}
+  .link-icon { font-size: 1rem; }
+
+  .carousel-title { align-items: center; text-align: center; gap: 0.5rem; }
+  .project-navigation { gap: 1rem; padding: 0; margin-bottom: 3rem; }
+  .project-nav { width: 45px; height: 45px; }
+  .project-nav svg { font-size: 1.1rem

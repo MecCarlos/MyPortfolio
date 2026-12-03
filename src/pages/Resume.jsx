@@ -39,6 +39,22 @@ export default function Resume() {
     return () => observer.disconnect();
   }, []);
 
+  // ✅ Nouvelle fonction pour gérer le clic et le scroll sur mobile
+  const handleTabClick = (tabId) => {
+    setActiveTab(tabId);
+    
+    // Si on est sur mobile/tablette (largeur <= 992px), on scroll vers le contenu
+    if (window.innerWidth <= 992) {
+      // On utilise setTimeout pour laisser le temps à React de mettre à jour le DOM
+      setTimeout(() => {
+        const contentElement = document.querySelector('.resume-content');
+        if (contentElement) {
+          contentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  };
+
   const tabs = [
     { id: "experience", label: t("Experience") },
     { id: "education", label: t("Education") },
@@ -442,7 +458,7 @@ export default function Resume() {
               <button
                 key={tab.id}
                 className={`tab-button ${activeTab === tab.id ? "active" : ""}`}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabClick(tab.id)} // ✅ Utilisation de la nouvelle fonction
               >
                 <span className="tab-label">{tab.label}</span>
                 <span className="tab-indicator"></span>

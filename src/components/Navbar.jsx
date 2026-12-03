@@ -14,7 +14,7 @@ const Navbar = () => {
   const location = useLocation();
 
   // Gestion du scroll
-  useEffect(() => {
+  useEffect(() => { 
     const handleScroll = () => {
       const show = window.scrollY > 50;
       if (show !== isScrolled) {
