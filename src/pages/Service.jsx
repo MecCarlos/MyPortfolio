@@ -63,31 +63,7 @@ export default function Service() {
       icon: <MdSatelliteAlt />,
       technologies: [t("satelliteDishes"), t("receivers"), t("amplifiers"), t("coaxialCabling")],
       features: t("satelliteFeatures", { returnObjects: true })
-    },
-    {
-      id: "securite",
-      title: t("electronicSecurity"),
-      description: t("electronicSecurityDesc"),
-      icon: <MdSecurity />,
-      technologies: [t("ipAnalogCameras"), t("dvrNvrRecorders"), t("detectors"), t("accessControl")],
-      features: t("securityFeatures", { returnObjects: true })
-    },
-    {
-      id: "solaire",
-      title: t("solarEnergy"),
-      description: t("solarEnergyDesc"),
-      icon: <GiSolarPower />,
-      technologies: [t("solarPanels"), t("inverters"), t("batteries"), t("chargeControllers")],
-      features: t("solarFeatures", { returnObjects: true })
-    },
-    {
-      id: "domotique",
-      title: t("homeInstallation"),
-      description: t("homeInstallationDesc"),
-      icon: <HiHomeModern />,
-      technologies: [t("electricalWiring"), t("homeAutomation"), t("ledLighting"), t("network")],
-      features: t("homeFeatures", { returnObjects: true })
-    }
+    } 
   ];
 
   const handleServiceClick = (serviceId) => {
